@@ -4,8 +4,13 @@ Homebrew casks for Georg's macOS apps.
 
 ```sh
 brew tap dergeorg/tap https://gitlab.dergeorg.at/mac/homebrew-tap.git
+brew trust --cask dergeorg/tap/gamepadbridge
 brew install --cask gamepadbridge
 ```
+
+The `brew trust` step is not boilerplate. A cask is executable Ruby, so
+Homebrew refuses to load one from a third-party tap until you say you
+trust it. Read the cask first — it is 50 lines.
 
 | Cask | What |
 |------|------|
