@@ -3,9 +3,18 @@
 Homebrew casks for Georg's macOS apps.
 
 ```sh
-brew tap dergeorg/tap https://gitlab.dergeorg.at/mac/homebrew-tap.git
+brew tap dergeorg/tap
 brew trust --cask dergeorg/tap/gamepadbridge
 brew install --cask gamepadbridge
+```
+
+`brew tap` reads the copy on [GitHub](https://github.com/DerGeorg/homebrew-tap), which GitLab keeps up
+to date. A tap added earlier from `gitlab.dergeorg.at` keeps working. To switch it over (Homebrew
+asks for trust again when the address changes):
+
+```sh
+brew tap --custom-remote dergeorg/tap https://github.com/DerGeorg/homebrew-tap
+brew trust --cask dergeorg/tap/gamepadbridge
 ```
 
 The `brew trust` step is not boilerplate. A cask is executable Ruby, so
